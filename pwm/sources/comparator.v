@@ -20,19 +20,19 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module comparator (
-    input [9: 0] d,
+module comparator #(
+    parameter RESOLUTION = 8
+    )(
+    input [RESOLUTION - 1: 0] d,
     input clk,
     output reg sig
     );
     
-    wire [9: 0] R;
-    up_counter UpC (clk, R);
+    wire [RESOLUTION - 1: 0] R;
+    up_counter #(RESOLUTION) UpC (clk, R);
     
     always @(R) begin 
         if (R < d) sig = 1;
         else sig = 0;
-    end 
-    
-    
+    end   
 endmodule

@@ -21,10 +21,10 @@
 
 
 module up_counter #(
-    parameter COUNT = 10
+    parameter COUNT = 8
 )(
     input clk,
-    output reg [COUNT - 1: 0] out = 0
+    output reg [COUNT - 1: 0] out = 0 // initialize out to zero
 );    
     always @(posedge clk) begin
         if(out == COUNT - 1) out <= 0;
