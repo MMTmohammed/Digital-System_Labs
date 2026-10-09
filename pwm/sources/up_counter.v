@@ -23,12 +23,16 @@
 module up_counter #(
     parameter COUNT = 8
 )(
-    input clk,
-    output reg [COUNT - 1: 0] out = 0 // initialize out to zero
+    input clk, rst,
+    output reg [COUNT - 1: 0] out
 );    
-    always @(posedge clk) begin
-        if(out == COUNT - 1) out <= 0;
-        else out <= out + 1;       
+    always @(posedge clk, negedge rst) begin
+        if (!rst)
+            out <= 0;
+        else if(out < COUNT - 1) 
+            out <= out + 1'b1;
+        else
+            out <= 0;       
     end
 endmodule
 

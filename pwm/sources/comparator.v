@@ -23,16 +23,22 @@
 module comparator #(
     parameter RESOLUTION = 8
     )(
-    input [RESOLUTION - 1: 0] d,
-    input clk,
-    output reg sig
+    input rest, clk,
+    input [RESOLUTION - 1: 0] duty,
+    output reg out
     );
     
     wire [RESOLUTION - 1: 0] R;
-    up_counter #(RESOLUTION) UpC (clk, R);
+    up_counter #(RESOLUTION) UpC (
+        .clk(clk), 
+        .rst(rest), 
+        .out(R)
+        );
     
-    always @(R) begin 
-        if (R < d) sig = 1;
-        else sig = 0;
+    always @(negedge rest, R) begin 
+        if (~rest) out = 0;
+        else if(R < duty) out = 1;
+        else out = 0;
     end   
+//    assign out = (R < duty);
 endmodule

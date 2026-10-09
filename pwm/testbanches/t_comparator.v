@@ -21,20 +21,34 @@
 
 
 module t_comparator();
-    reg [7: 0] t_d = 8'd4; 
-    reg t_clk;
-    wire t_sig;
+    parameter R = 10;
+    reg [R - 1: 0] t_duty = 8'd2 ; 
+    reg t_clk, t_rst;
+    wire t_out;
     
-    comparator C (t_d, t_clk, t_sig);
-    
-    parameter STOP_TIME = 300;
-    parameter COUNT_NUMBER = 300; 
+    comparator #(.RESOLUTION(R)) Compa (
+        .rest(t_rst),
+        .clk(t_clk),
+        .duty(t_duty),
+        .out(t_out)
+        );
+//    localparam root = $clog(Rs);
+    parameter STOP_TIME = 500;
     
     initial begin 
-        t_clk = 0; 
-        repeat (COUNT_NUMBER) 
-            #5 t_clk = ~t_clk;
-        end
+        t_rst = 0; t_clk = 0;
+        #10 t_rst = 1;
+    end 
+    
+    always #5 t_clk = ~t_clk;
+       
+        
+    initial begin 
+        
+        #200 t_duty = 8'd5;
+        #300 t_duty = 8'd8;
+                    
+    end
     
     initial #STOP_TIME $finish;
 endmodule
