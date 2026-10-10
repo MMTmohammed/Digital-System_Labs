@@ -21,24 +21,30 @@
 
 
 module comparator #(
-    parameter RESOLUTION = 8
+    parameter RESOLUTION = 8, FINAL_VALUE = 4
     )(
-    input rest, clk,
+    input Rst, Clk,
     input [RESOLUTION - 1: 0] duty,
-    output reg out
+    output reg Out
+    );
+    
+    wire Tick;
+    timer #(.FINAL_VALUE(FINAL_VALUE)) T(
+        .Clk(Clk),
+        .Rst(Rst),
+        .Out(Tick)
     );
     
     wire [RESOLUTION - 1: 0] R;
     up_counter #(RESOLUTION) UpC (
-        .clk(clk), 
-        .rst(rest), 
-        .out(R)
+        .Clk(Clk), 
+        .Rst(Tick), 
+        .Out(R)
         );
     
-    always @(negedge rest, R) begin 
-        if (~rest) out = 0;
-        else if(R < duty) out = 1;
-        else out = 0;
+    always @(negedge Rst, R) begin 
+        if (~Rst) Out = 0;
+        else if(R < duty) Out = 1;
+        else Out = 0;
     end   
-//    assign out = (R < duty);
 endmodule

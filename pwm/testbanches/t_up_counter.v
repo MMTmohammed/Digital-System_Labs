@@ -21,20 +21,35 @@
 
 
 module t_up_counter();
-    reg t_clk;
-    wire [9:0] t_out;
+    parameter t_COUNT = 8;
+    reg t_Clk, t_Rst, t_En;
+    wire [t_COUNT - 1:0] t_Out;
     
-    up_counter UpC (t_clk, t_out);
+    up_counter #(.COUNT(t_COUNT)) UpC (
+        .Clk(t_Clk),
+        .Rst(t_Rst),
+        .En(t_En),
+        .Out(t_Out)
+        );
     
-    parameter STOP_TIME = 100;
-    parameter CLOCKED_TIME = 100;
-    
-    initial #STOP_TIME $finish;
+    parameter STOP_TIME = 128;
+   
+    initial begin 
+        t_Rst = 0; 
+        #2 t_Rst = 1;
+    end     
     
     initial begin 
-       t_clk = 0;
-        repeat(CLOCKED_TIME)
-            #2 t_clk = ~t_clk;
+        t_En = 1;
+        repeat(STOP_TIME)
+            #8 t_En = ~t_En;
     end
     
+    initial begin 
+        t_Clk = 1;
+        repeat (STOP_TIME)
+            #2 t_Clk = ~t_Clk;
+    end
+    
+    initial #STOP_TIME $finish;
 endmodule

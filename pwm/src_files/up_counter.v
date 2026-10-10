@@ -19,31 +19,21 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
-
 module up_counter #(
     parameter COUNT = 8
 )(
-    input clk, rst,
-    output reg [COUNT - 1: 0] out
+    input Clk, Rst, En,
+    output reg [COUNT - 1: 0] Out
 );    
-    always @(posedge clk, negedge rst) begin
-        if (!rst)
-            out <= 0;
-        else if(out < COUNT - 1) 
-            out <= out + 1'b1;
-        else
-            out <= 0;       
+    always @(posedge Clk, negedge Rst) begin
+        if (~Rst)
+         Out <= 0;
+        else if (En)
+            if(Out < COUNT - 1) 
+                Out <= Out + 1'b1;
+            else
+                Out <= 0;       
+        else 
+            Out <= Out;
     end
 endmodule
-
-
-
-
-
-
-
-
-
-
-
-
