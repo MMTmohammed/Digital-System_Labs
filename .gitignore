@@ -1,0 +1,28 @@
+# Vivado generated files
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.vcd
+*.xpr
+
+# Simulation output
+xsim.dir/
+*.wcfg
+webtalk*
+xsim_*.backup.jou
+xsim_*.backup.log
+
+# Generated project directories
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.gen/
+*.srcs/sources_1/ip/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
