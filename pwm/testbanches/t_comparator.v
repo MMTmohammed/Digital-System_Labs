@@ -22,7 +22,7 @@
 
 module t_comparator();
     parameter R = 10, Fv = 4;
-    reg [R - 1: 0] t_duty = 8'd2 ; 
+    reg [R - 1: 0] t_duty = 8'd4 ; 
     reg t_Clk, t_Rst;
     wire t_Out;
     
@@ -36,19 +36,20 @@ module t_comparator();
     parameter STOP_TIME = 500;
     
     initial begin 
-        t_Rst = 0; t_Clk = 0;
+        t_Rst = 0; 
         #10 t_Rst = 1;
     end 
     
-    always #5 t_Clk = ~t_Clk;
-       
-        
     initial begin 
+        t_Clk = 0;
+        repeat (STOP_TIME)
+            #2 t_Clk = ~t_Clk;
+    end 
         
-        #200 t_duty = 8'd5;
-        #300 t_duty = 8'd8;
-                    
-    end
+//    initial begin 
+//        #200 t_duty = 8'd5;
+//        #300 t_duty = 8'd8;             
+//    end
     
     initial #STOP_TIME $finish;
 endmodule

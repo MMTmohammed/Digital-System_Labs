@@ -24,18 +24,24 @@ module timer #(
     parameter FINAL_VALUE = 4
     )(
     input Clk, Rst, 
-    output reg Out
+    output reg Out 
     );
     
+  
     reg [FINAL_VALUE - 1: 0] Tick;
     always @(posedge Clk, negedge Rst) begin 
-        if (~Rst)
-            Tick <= 0;
-        else if (Tick < FINAL_VALUE - 1)
+        if (~Rst) begin 
+            Tick <= 0; 
+            Out <= 0;
+        end
+        else if (Tick < FINAL_VALUE - 1) begin
             Tick <= Tick + 1'b1;
-        else if (Tick == FINAL_VALUE -1)
-            Out = 1'b1;
-        else 
+            Out <= 0;        
+        end
+        else begin 
+            Out <= 1'b1;
             Tick <= 0;
+        end 
     end 
+//    assign Out = (Tick == (FINAL_VALUE -1));
 endmodule
