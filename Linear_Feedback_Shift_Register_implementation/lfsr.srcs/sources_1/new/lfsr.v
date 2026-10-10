@@ -33,7 +33,7 @@ module lfsr #(
         if (~rst)
             Q <= val;
         else 
-            eq = Q[1] ^ Q[0];
+            eq = Q[1] ^ Q[0]; 
             Q = {eq, Q[FF - 1: 1]};        
     end
 endmodule
