@@ -38,13 +38,17 @@ module comparator #(
     wire [RESOLUTION - 1: 0] R;
     up_counter #(RESOLUTION) UpC (
         .Clk(Clk), 
-        .Rst(Tick), 
+        .Rst(Rst), 
+        .En(Tick),
         .Out(R)
         );
     
-    always @(negedge Rst, R) begin 
-        if (~Rst) Out = 0;
-        else if(R < duty) Out = 1;
-        else Out = 0;
+    always @(posedge Clk, negedge Rst) begin 
+        if (~Rst) 
+            Out = 0;
+        else if(R < duty) 
+            Out = 1;
+        else 
+            Out = 0;
     end   
 endmodule

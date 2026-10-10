@@ -26,7 +26,6 @@ module timer #(
     input Clk, Rst, 
     output reg Out 
     );
-    
   
     reg [FINAL_VALUE - 1: 0] Tick;
     always @(posedge Clk, negedge Rst) begin 
@@ -43,5 +42,4 @@ module timer #(
             Tick <= 0;
         end 
     end 
-//    assign Out = (Tick == (FINAL_VALUE -1));
 endmodule

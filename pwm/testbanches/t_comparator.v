@@ -22,7 +22,7 @@
 
 module t_comparator();
     parameter R = 10, Fv = 4;
-    reg [R - 1: 0] t_duty = 8'd4 ; 
+    reg [R - 1: 0] t_duty = 10'd3 ; 
     reg t_Clk, t_Rst;
     wire t_Out;
     
@@ -33,7 +33,7 @@ module t_comparator();
         .Out(t_Out)
         );
 //    localparam root = $clog(Rs);
-    parameter STOP_TIME = 500;
+    parameter STOP_TIME = 800;
     
     initial begin 
         t_Rst = 0; 
@@ -46,10 +46,10 @@ module t_comparator();
             #2 t_Clk = ~t_Clk;
     end 
         
-//    initial begin 
-//        #200 t_duty = 8'd5;
-//        #300 t_duty = 8'd8;             
-//    end
+    initial begin 
+        #200 t_duty = 10'd5;
+        #300 t_duty = 10'd8;             
+    end
     
     initial #STOP_TIME $finish;
 endmodule
