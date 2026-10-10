@@ -24,8 +24,8 @@ module comparator #(
     parameter RESOLUTION = 8, FINAL_VALUE = 4
     )(
     input Rst, Clk,
-    input [RESOLUTION - 1: 0] duty,
-    output reg Out
+    input [RESOLUTION: 0] duty,
+    output Out
     );
     
     wire Tick;
@@ -43,12 +43,15 @@ module comparator #(
         .Out(R)
         );
     
+    reg D;
     always @(posedge Clk, negedge Rst) begin 
         if (~Rst) 
-            Out = 0;
+            D = 0;
         else if(R < duty) 
-            Out = 1;
+            D = 1;
         else 
-            Out = 0;
+            D = 0;
     end   
+    
+    assign Out = D;
 endmodule

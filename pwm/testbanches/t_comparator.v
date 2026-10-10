@@ -22,7 +22,7 @@
 
 module t_comparator();
     parameter R = 10, Fv = 4;
-    reg [R - 1: 0] t_duty = 10'd3 ; 
+    reg [R: 0] t_duty = 11'd3 ; 
     reg t_Clk, t_Rst;
     wire t_Out;
     
