@@ -26,7 +26,7 @@ module delayed_detection #(
     input clk, 
     input noisy, 
     output reg timer_reset, debounced,
-    output timer_done,  
+    output timer_done
     );
     
     reg [1: 0] current_state, next_state;
@@ -97,14 +97,16 @@ module delayed_detection #(
             end 
             
             S2: begin 
-                tiemr reset = 1; debounced = 1;
+                timer_reset = 1; debounced = 1;
             end 
             
             S3: begin 
                 timer_reset = 0;
             end  
             
-            default timer_reset, debounced = 0;
+            default begin 
+                timer_reset = 0; debounced = 0;
+            end 
         endcase 
     end
     
