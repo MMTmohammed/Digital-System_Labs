@@ -23,13 +23,13 @@
 module timer #(
     parameter FINAL_VALUE = 8
     )(
-    input clk, rst,  
+    input clk, reset_timer,  
     output timer_done
     );
     
     reg [FINAL_VALUE - 1: 0] count;
-    always @(posedge clk, negedge rst) begin 
-        if(!rst) 
+    always @(posedge clk, negedge reset_timer) begin 
+        if(!reset_timer) 
             count <= 'b0;
         else if (count < (FINAL_VALUE - 1))
             count <= count + 1;
