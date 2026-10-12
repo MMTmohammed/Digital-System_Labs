@@ -28,8 +28,8 @@ module timer #(
     );
     
     reg [FINAL_VALUE - 1: 0] count;
-    always @(posedge clk, negedge reset_timer) begin 
-        if(!reset_timer) 
+    always @(posedge clk, posedge reset_timer) begin // i modify edge tirgger for reset_timer
+        if(reset_timer) 
             count <= 'b0;
         else if (count < (FINAL_VALUE - 1))
             count <= count + 1;

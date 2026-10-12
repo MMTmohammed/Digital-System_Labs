@@ -20,7 +20,95 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module delayed_detection(
-
+module delayed_detection #(
+    parameter FINAL_VALUE = 10
+    )(
+    input clk, 
+    input noisy, 
+    output reg timer_reset, debounced,
+    output timer_done,  
     );
+    
+    reg [1: 0] current_state, next_state;
+    
+    parameter S0 = 2'b00, 
+              S1 = 2'b01,
+              S2 = 2'b10,
+              S3 = 2'b11;
+              
+    timer #(.FINAL_VALUE(FINAL_VALUE)) T (
+        .clk(clk),
+        .timer_reset(timer_reset),
+        .timer_done(timer_done)
+    );
+              
+    always @(posedge clk) begin 
+        if (!noisy) 
+            current_state = S0;
+        else 
+            current_state = next_state;            
+    end 
+    
+    always @(*) begin 
+        case (current_state) 
+            S0: begin 
+                if(noisy)
+                    next_state =  S1;
+                else 
+                    next_state = S0;
+            end 
+                
+            S1: begin 
+                if(noisy && !timer_done)
+                    next_state = S2;
+                else 
+                    next_state = S0;
+            end 
+            
+            S2: begin 
+                if(noisy)
+                    next_state = S2;
+                 else 
+                    next_state = S3;
+            end 
+            
+            S3: begin 
+                if(!noisy && !timer_done)
+                    next_state = S3;
+                 else if(noisy)
+                    next_state = S2;
+                else 
+                    next_state = S0;
+            end 
+            
+            default next_state = S0;
+        endcase 
+    end 
+    
+    always @(*)begin 
+        
+        case(current_state)
+            S0: begin 
+                timer_reset = 1; debounced = 0;
+            end 
+            
+            S1: begin 
+                timer_reset = 0;
+            end 
+            
+            S2: begin 
+                tiemr reset = 1; debounced = 1;
+            end 
+            
+            S3: begin 
+                timer_reset = 0;
+            end  
+            
+            default timer_reset, debounced = 0;
+        endcase 
+    end
+    
+    
+              
+              
 endmodule
