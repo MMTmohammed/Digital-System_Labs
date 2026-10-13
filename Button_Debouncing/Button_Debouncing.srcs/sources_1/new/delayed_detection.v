@@ -23,9 +23,10 @@
 module delayed_detection #(
     parameter FINAL_VALUE = 10
     )(
-    input clk, noisy, 
-    output reg timer_reset, debounced,
-    output timer_done
+    input clk, reset, noisy, 
+    output reg timer_reset, 
+    output timer_done,
+    output reg debounced 
     );
     
     reg [1: 0] current_state, next_state;
@@ -41,8 +42,8 @@ module delayed_detection #(
         .timer_done(timer_done)
     );
               
-    always @(posedge clk) begin 
-        if (!noisy) 
+    always @(posedge clk, negedge reset) begin 
+        if (!reset) 
             current_state = S0;
         else 
             current_state = next_state;            
@@ -59,6 +60,8 @@ module delayed_detection #(
                 
             S1: begin 
                 if(noisy && !timer_done)
+                    next_state = S1;
+                else if(noisy && timer_done)
                     next_state = S2;
                 else 
                     next_state = S0;
@@ -74,10 +77,10 @@ module delayed_detection #(
             S3: begin 
                 if(!noisy && !timer_done)
                     next_state = S3;
-                 else if(noisy)
-                    next_state = S2;
-                else 
+                 else if(!noisy && timer_done)
                     next_state = S0;
+                else 
+                    next_state = S2;
             end 
             
             default next_state = S0;
@@ -88,19 +91,19 @@ module delayed_detection #(
         
         case(current_state)
             S0: begin 
-                timer_reset = 1; debounced = 0;
+                timer_reset = 0; debounced = 0;
             end 
             
             S1: begin 
-                timer_reset = 0;
+                timer_reset = 1; debounced = 0;
             end 
             
             S2: begin 
-                timer_reset = 1; debounced = 1;
+                timer_reset = 0; debounced = 1;
             end 
             
             S3: begin 
-                timer_reset = 0;
+                timer_reset = 1; debounced = 1;
             end  
             
             default begin 
