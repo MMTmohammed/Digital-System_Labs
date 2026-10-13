@@ -23,13 +23,13 @@
 module timer #(
     parameter FINAL_VALUE = 8
     )(
-    input clk, reset_timer,  
+    input clk, timer_reset,  
     output timer_done
     );
     
     reg [FINAL_VALUE - 1: 0] count;
-    always @(posedge clk, posedge reset_timer) begin // i modify edge tirgger for reset_timer
-        if(reset_timer) 
+    always @(posedge clk, posedge timer_reset) begin // i modify edge tirgger for timer_reset
+        if(timer_reset) 
             count <= 'b0;
         else if (count < (FINAL_VALUE - 1))
             count <= count + 1;

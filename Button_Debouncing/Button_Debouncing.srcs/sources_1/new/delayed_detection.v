@@ -23,8 +23,7 @@
 module delayed_detection #(
     parameter FINAL_VALUE = 10
     )(
-    input clk, 
-    input noisy, 
+    input clk, noisy, 
     output reg timer_reset, debounced,
     output timer_done
     );
