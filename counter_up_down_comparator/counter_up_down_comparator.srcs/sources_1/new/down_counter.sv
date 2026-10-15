@@ -24,8 +24,8 @@ module down_counter(
         input clk, en, set2max,
         output reg [3: 0] cntd
     );
-    always @(posedge clk, negedge set2max) begin 
-        if (!set2max) 
+    always @(posedge clk, posedge set2max) begin 
+        if (set2max) 
             cntd = 4'b0111;
         else if (en) 
             if (cntd > 4'b0000)

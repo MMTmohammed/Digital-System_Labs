@@ -20,26 +20,18 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module comparator#(
-//    parameter COUNTER_SIZE = 4
-    )(
+module comparator(
     input T, clk,
-    output E
+    output [3: 0] E
     );
     
-    wire en_u = 1;
-    wire en_d;
+    wire en_u, en_d;
+    wire [3: 0] cntu, cntd;
+
     
-    wire [3: 0] cntu;
-    wire [3: 0] cntd;
-    
-    
-    wire rst_logic;
-    assign rst_logic = T | en_u;
-    
-    up_counter  UPC (
+    up_counter UPC (
         .clk(clk),
-        .rst(rst_logic),
+        .rst(T),
         .en(en_d),
         .cntu(cntu)
     );
@@ -54,5 +46,5 @@ module comparator#(
     assign en_u = (cntu >= 4'b1100); 
     assign en_d = (cntd > 4'b0000);
     
-    assign E = cntu;
+    assign E = cntd;
 endmodule

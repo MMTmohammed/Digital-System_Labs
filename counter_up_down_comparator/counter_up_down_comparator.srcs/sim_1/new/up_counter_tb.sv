@@ -37,8 +37,9 @@ module up_counter_tb();
     always #2 t_clk = ~t_clk;
     
     initial begin 
-        t_rst = 0; t_clk = 0; t_en = 1;
-        #2 t_rst = 1;
+        t_rst = 1; t_clk = 0; t_en = 1;
+        #2 t_rst = 0; 
+        #28 t_en = 0;
     end 
     
     initial #STOP_TIME $finish;

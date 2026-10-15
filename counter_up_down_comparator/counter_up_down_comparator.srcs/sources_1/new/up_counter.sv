@@ -25,11 +25,12 @@ module up_counter(
         output reg [3: 0] cntu 
     );
     
-    always @(posedge clk, negedge rst) begin
-        if(!rst) 
+    always @(posedge clk, posedge rst) begin
+        if(rst) 
             cntu <= 4'b0000;
+         
         else if (en) 
-            if (cntu < 3)
+            if (cntu < 4'b1111)
                 cntu <= cntu + 1;
             else 
                 cntu <= 4'b0000;

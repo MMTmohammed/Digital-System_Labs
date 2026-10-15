@@ -22,9 +22,9 @@
 
 module comparator_tb();
 //    parameter COUNTER_SIZE = 4;
-    parameter STOP_TIME = 64;
+    parameter STOP_TIME = 256;
     reg t_T, t_clk;
-    wire t_E;
+    wire [3: 0] t_E;
     
     comparator Compa (
         .T(t_T),
@@ -36,8 +36,8 @@ module comparator_tb();
     
     initial begin 
         t_T = 1; t_clk = 0;
-        #2 t_T = 0;
-        #2 t_T = 1;
+        #4 t_T = 0;
+        
     end 
     
     initial #STOP_TIME $finish;
