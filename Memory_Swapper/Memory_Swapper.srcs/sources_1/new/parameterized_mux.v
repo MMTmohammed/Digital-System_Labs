@@ -22,7 +22,7 @@
 
 module parameterized_mux #(
     parameter INPUTNBR = 4,
-              DEPTH = $clog2(INPUTNBR)
+              DEPTH = 2
     )(
         input [DEPTH - 1: 0] sel, 
         input [INPUTNBR - 1: 0] in,
