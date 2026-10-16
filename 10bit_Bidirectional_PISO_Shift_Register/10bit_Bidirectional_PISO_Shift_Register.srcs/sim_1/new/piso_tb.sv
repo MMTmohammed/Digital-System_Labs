@@ -21,12 +21,12 @@
 
 
 module piso_tb();
-    parameter STOP_TIME = 64,
-              SHIFT_SIZE = 10; 
+    parameter STOP_TIME = 100,
+              SHIFT_SIZE = 4; 
               
     reg t_rst, t_clk, t_load, t_dir;
     reg [SHIFT_SIZE - 1: 0] t_in; 
-    wire t_out;
+    wire [3: 0] t_out;
     
     piso #(.SHIFT_SIZE(SHIFT_SIZE)) DUT (
         .rst(t_rst),
@@ -40,14 +40,15 @@ module piso_tb();
     always #2 t_clk = ~t_clk;
     
     initial begin 
-        t_clk = 0; t_rst = 1; t_load = 0; t_dir = 0;
-        #2 t_rst = 0;
+        t_clk = 1; t_rst = 1; t_dir = 0; t_load = 0;
+        #3 t_rst = 0; 
         #2 t_load = 1;
-        #10 t_dir = 1;
+        #2 t_load = 0;
+        #50 t_dir = 1;
     end 
     
     initial begin 
-        t_in = 10'b1111001111;
+        t_in = 4'b0011;
     end 
     
     
