@@ -21,19 +21,26 @@
 
 
 module file_register #(
-    parameter ADDRESS_SIZE = 8, DATA_SIZE = 8
+    parameter ADDRESS_SIZE = 4, 
+              DATA_SIZE = 4
     )(
-    input clk,
+    input clk, w, rst,
     input [DATA_SIZE - 1: 0] data,
-    input [ADDRESS_SIZE - 1: 0] address_w, address_r,
-    output [DATA_SIZE - 1: 0] out
+    input [ADDRESS_SIZE - 1: 0] addrw, addrr,
+    output reg [DATA_SIZE - 1: 0] out
     );
     
-    
-    reg [ADDRESS_SIZE - 1: 0] addr;
-    always @(posedge clk) begin
-        addr[address_w] = data;
+    reg [DATA_SIZE - 1: 0] mem [0: ADDRESS_SIZE - 1];
+     
+    always @(posedge clk, negedge rst) begin
+        if(!rst)
+            out = 'b0;
+        else if (w)
+            mem[addrw] = data;
+            
+        else 
+            out = mem[addrr];
     end 
     
-    assign out = addr[address_r];
+    
 endmodule
