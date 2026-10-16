@@ -35,6 +35,7 @@ module file_register #(
     always @(posedge clk, negedge rst) begin
         if(!rst)
             out = 'b0;
+        
         else if (w)
             mem[addrw] = data;
             
