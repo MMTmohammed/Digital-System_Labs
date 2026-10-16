@@ -19,6 +19,7 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
+`default_nettype none
 
 module swapped_mem #(
     parameter INPUTNBR1 = 4,
@@ -28,12 +29,13 @@ module swapped_mem #(
               ADDRESS_SIZE = 4,
               DATA_SIZE = 4
     )(
-    input clk, rst,
-    input [ADDRESS_SIZE - 1: 0] addra, addrb, addr_w, addrr, addrw,
-    input [DATA_SIZE - 1: 0] data,
-    output w, we, out,
-    output [DEPTH1 - 1: 0] sel
+    input wire clk, rst,
+    input wire [ADDRESS_SIZE - 1: 0] addra, addrb, addr_w, addrr, addrw,
+    input wire [DATA_SIZE - 1: 0] data,
+    output wire w, we, out,
+    output wire [DEPTH1 - 1: 0] sel
     );
+       
     
     wire r1, r2;
     wire cw, cr, cwe;
@@ -116,5 +118,8 @@ module swapped_mem #(
     
    
    
+   
     
 endmodule
+
+`default_nettype wire
