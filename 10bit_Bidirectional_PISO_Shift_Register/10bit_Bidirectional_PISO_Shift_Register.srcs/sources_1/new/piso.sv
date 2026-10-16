@@ -28,7 +28,7 @@ module piso #(
     );
     
     localparam SHIFT_SIZE_VECTOR = SHIFT_SIZE - 1;        
-    always @(posedge clk, negedge rst, load) begin
+    always @(posedge clk, negedge rst) begin
         if (rst) 
             out <= '0; 
         else if(load)

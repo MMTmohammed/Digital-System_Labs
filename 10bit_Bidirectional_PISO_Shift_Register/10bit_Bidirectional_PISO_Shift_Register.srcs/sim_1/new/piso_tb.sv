@@ -40,15 +40,15 @@ module piso_tb();
     always #2 t_clk = ~t_clk;
     
     initial begin 
-        t_clk = 1; t_rst = 1; t_dir = 0; t_load = 0;
+        t_clk = 1; t_rst = 1; 
         #3 t_rst = 0; 
-        #2 t_load = 1;
-        #2 t_load = 0;
-        #50 t_dir = 1;
     end 
     
     initial begin 
-        t_in = 4'b0011;
+        t_dir = 0; t_load = 0; t_in = 4'b0011; 
+        #4 t_load = 1;
+        #2 t_load = 0;
+        #44 t_dir = 1;
     end 
     
     
