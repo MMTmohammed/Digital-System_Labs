@@ -25,7 +25,7 @@ module parameterized_mux #(
               DEPTH = 2
     )(
         input [DEPTH - 1: 0] sel, 
-        input [INPUTNBR - 1: 0] in,
+        input [INPUTNBR - 1: 0] in [0: 3],
         output reg out 
     );
     
