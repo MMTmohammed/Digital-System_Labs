@@ -42,13 +42,13 @@ module control_logic #(
                S5 = 101,
                S6 = 110;
     
-    reg current_state, next_state;
+    reg [2: 0] current_state, next_state;
     
     always @(posedge clk, negedge rst) begin 
         if(!rst) 
-            current_state = S0;
+            current_state <= S0;
         else 
-            current_state = next_state;
+            current_state <= next_state;
     end 
     
     always @(*) begin 
@@ -60,10 +60,10 @@ module control_logic #(
             S1: next_state = S2;  
             
             S2: begin 
-                if(T1_done && sb)
+                if(T1_done && sa)
+                    next_state = S3;
+                else if(T1_done && sb)
                     next_state = S4;
-                else if(T1_done)
-                    next_state = S0;
                 else 
                     next_state = S2;
             end 
@@ -86,6 +86,7 @@ module control_logic #(
     end 
     
     always @(*) begin 
+        gyr = 6'b000000;
         case(current_state) 
             S0: gyr <= 6'b100001;
             S1: gyr <= 6'b010001;
@@ -94,6 +95,7 @@ module control_logic #(
             S4: gyr <= 6'b001100;
             S5: gyr <= 6'b001100;
             S6: gyr <= 6'b001010;
+            default: gyr = 6'b000000;
         endcase 
     end 
     
