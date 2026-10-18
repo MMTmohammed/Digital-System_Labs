@@ -21,7 +21,7 @@
 
 
 module tb_control_logic();
-    parameter STOP_TIME = 256;
+    parameter STOP_TIME = 128;
     parameter FINALE_VALUE1 = 8,
               FINALE_VALUE2 = 2, 
               FINALE_VALUE3 = 10; 

@@ -30,19 +30,22 @@ module control_logic #(
     );
     
     wire T1_done, T2_done, T3_done;
-    timer #(.FINALE_VALUE(FINALE_VALUE1)) T1 (.clk(clk), .rst(rst), .done(T1_done));
-    timer #(.FINALE_VALUE(FINALE_VALUE2)) T2 (.clk(clk), .rst(rst), .done(T2_done));
-    timer #(.FINALE_VALUE(FINALE_VALUE3)) T3 (.clk(clk), .rst(rst), .done(T3_done));
+    reg T1_en, T2_en, T3_en;
+    timer #(.FINALE_VALUE(FINALE_VALUE1)) T1 (.clk(clk), .rst(rst), .en(T1_en), .done(T1_done));
+    timer #(.FINALE_VALUE(FINALE_VALUE2)) T2 (.clk(clk), .rst(rst), .en(T2_en), .done(T2_done));
+    timer #(.FINALE_VALUE(FINALE_VALUE3)) T3 (.clk(clk), .rst(rst), .en(T3_en), .done(T3_done));
     
-    localparam S0 = 000,
-               S1 = 001,
-               S2 = 010,
-               S3 = 011,
-               S4 = 100,
-               S5 = 101,
-               S6 = 110;
+    localparam S0 = 0000,
+               S1 = 0001,
+               S2 = 0010,
+               S3 = 0011,
+               S4 = 0100,
+               S5 = 0101,
+               S6 = 0110,
+               S7 = 0111,
+               S8 = 1000;
     
-    reg [2: 0] current_state, next_state;
+    reg [3: 0] current_state, next_state;
     
     always @(posedge clk, negedge rst) begin 
         if(!rst) 
@@ -55,47 +58,68 @@ module control_logic #(
         next_state = current_state;
         
         case(current_state)
-            S0: next_state = (sb && T3_done)? S1 : S0; 
-             
-            S1: next_state = S2;  
-            
-            S2: begin 
-                if(T1_done && sa)
-                    next_state = S3;
-                else if(T1_done && sb)
-                    next_state = S4;
-                else 
-                    next_state = S2;
-            end 
-            
-            S3: next_state = S0;  
-            
-            S4: begin 
-                if (sa && T2_done)
-                    next_state = S0;
-                else if (sb && T2_done) 
-                    next_state = S5;
-                else 
-                    next_state = S4;
-            end  
-            
-            S5: next_state = (sa)? S6 : S5;  
-            
-            S6: next_state = S0;  
+            S0: next_state <= (T3_done)? S1 : S0;
+            S1: next_state <= (sb)? S2 : S1;
+            S2: next_state <= S3;
+            S3: next_state <= (T1_done)? S4 : S3;
+            S4: next_state <= (!sa && sb)? S6 : S5;
+            S5: next_state <= S0;
+            S6: next_state <= (T2_done)? S7 : S6;
+            S7: next_state <= (!sa && sb)? S7 : S8;
+            S8: next_state <= S0;
+            default next_state <= S0;
         endcase 
     end 
     
     always @(*) begin 
         gyr = 6'b000000;
         case(current_state) 
-            S0: gyr <= 6'b100001;
-            S1: gyr <= 6'b010001;
-            S2: gyr <= 6'b001100;
-            S3: gyr <= 6'b001010;
-            S4: gyr <= 6'b001100;
-            S5: gyr <= 6'b001100;
-            S6: gyr <= 6'b001010;
-            default: gyr = 6'b000000;
+            S0: begin 
+                gyr <= 6'b100001; 
+                T1_en = 0; T2_en = 0; T3_en = 1; 
+            end
+            
+            S1: begin 
+                gyr <= 6'b100001;
+                T1_en = 0; T2_en = 0; T3_en = 0;
+            end 
+            
+            S2: begin 
+                gyr <= 6'b010001;
+                T1_en = 0; T2_en = 0; T3_en = 0;
+            end 
+            
+            S3: begin 
+                gyr <= 6'b001100;
+                T1_en = 1; T2_en = 0; T3_en = 0;
+            end 
+            
+            S4: begin 
+                gyr <= 6'b001100;
+                T1_en = 0; T2_en = 0; T3_en = 0;
+            end 
+            
+            S5: begin 
+                gyr <= 6'b001010;
+                T1_en = 0; T2_en = 0; T3_en = 0;
+            end 
+            
+            S6: begin 
+                gyr <= 6'b001100;
+                T1_en = 0; T2_en = 1; T3_en = 0;
+            end 
+            
+            S7: begin 
+                gyr <= 6'b001100;
+                T1_en = 0; T2_en = 0; T3_en = 0;
+            end 
+            
+            S8: begin 
+                gyr <= 6'b001010;
+                T1_en = 0; T2_en = 0; T3_en = 0;
+            end 
+            
+            default: gyr <= 6'b100001;
         endcase 
     end 
     
