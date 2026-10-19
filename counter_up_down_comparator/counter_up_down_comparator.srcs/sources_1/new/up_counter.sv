@@ -22,10 +22,10 @@
 
 module up_counter(
         input clk, rst, en,
-        output reg [3: 0] cntu 
+        output reg [3: 0] cntu = 4'd0
     );
     
-    always @(posedge clk, posedge rst) begin
+    always @(posedge clk) begin
         if(rst) 
             cntu <= 4'b0000;
          

@@ -22,16 +22,16 @@
 
 module down_counter(
         input clk, en, set2max,
-        output reg [3: 0] cntd
+        output reg [2: 0] cntd = 3'd7
     );
-    always @(posedge clk, posedge set2max) begin 
+    always @(posedge clk) begin 
         if (set2max) 
-            cntd = 4'b0111;
+            cntd = 3'b111;
         else if (en) 
-            if (cntd > 4'b0000)
+            if (cntd > 3'b000)
                 cntd = cntd - 1;
             else 
-                cntd = 4'b0111;
+                cntd = 3'b111;
         else 
             cntd = cntd;
     end  

@@ -22,9 +22,9 @@
 
 module comparator_tb();
 //    parameter COUNTER_SIZE = 4;
-    parameter STOP_TIME = 256;
+    parameter STOP_TIME = 512;
     reg t_T, t_clk;
-    wire [3: 0] t_E;
+    wire [2: 0] t_E;
     
     comparator Compa (
         .T(t_T),

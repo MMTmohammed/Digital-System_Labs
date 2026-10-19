@@ -22,16 +22,20 @@
 
 module comparator(
     input T, clk,
-    output [3: 0] E
+    output [2: 0] E
     );
     
-    wire en_u, en_d;
-    wire [3: 0] cntu, cntd;
-
+    wire en_u, en_d, rst;
+    wire [3: 0] cntu;
+    wire [2: 0] cntd;
+    
+    assign en_u = (cntu >= 4'd12); 
+    assign en_d = (cntd > 3'd0);
+    assign rst = T | en_u;
     
     up_counter UPC (
         .clk(clk),
-        .rst(T),
+        .rst(rst),
         .en(en_d),
         .cntu(cntu)
     );
@@ -42,9 +46,6 @@ module comparator(
         .set2max(T),
         .cntd(cntd)
     );
-    
-    assign en_u = (cntu >= 4'b1100); 
-    assign en_d = (cntd > 4'b0000);
-    
+        
     assign E = cntd;
 endmodule
