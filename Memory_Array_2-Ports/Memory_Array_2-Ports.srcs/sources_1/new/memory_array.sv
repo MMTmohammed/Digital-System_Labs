@@ -41,9 +41,6 @@ module memory_array #(
     
     // read data 
     assign r_data = mem[r_addr];
-
-    
-    
 endmodule
 
 
