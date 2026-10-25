@@ -22,7 +22,7 @@
 
 module comparator_tb();
 //    parameter COUNTER_SIZE = 4;
-    parameter STOP_TIME = 512;
+    parameter STOP_TIME = 450;
     reg t_T, t_clk;
     wire [2: 0] t_E;
     
