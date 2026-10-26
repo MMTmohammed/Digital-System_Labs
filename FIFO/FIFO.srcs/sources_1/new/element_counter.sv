@@ -36,8 +36,11 @@ module element_counter #(
         end 
     
         else if (w_en) begin 
-            if (w_count < COUNT_SIZE - 1)
+            if (w_count < COUNT_SIZE - 1) begin 
                 w_count <= w_count + 1;
+                out <= 0; 
+            end 
+            
             else begin 
                 w_count <= 'b0;
                 out <= 1;

@@ -21,10 +21,11 @@
 
 
 module cmparator #(
-    POINTERS_SIZE = 4
+    POINTERS_SIZE = 3
     )(
     input clk, rst,
     input [POINTERS_SIZE - 1: 0] wp, rp,
+    input indicator,
     output reg full, empty
     );
     
@@ -34,10 +35,10 @@ module cmparator #(
             full <= 0; 
         end 
         
-        else if (wp == rp) 
+        else if ({1'b0, rp} == {indicator, wp}) 
             empty <= 1;
             
-        else if (rp == {!wp[POINTERS_SIZE - 1], wp[POINTERS_SIZE - 2: 0]})
+        else if ({1'b0, rp} == {!indicator, wp})
             full <= 1;      
             
         else begin 
