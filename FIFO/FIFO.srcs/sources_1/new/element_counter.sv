@@ -23,28 +23,38 @@
 module element_counter #(
     parameter COUNT_SIZE = 3
     )(
-    input clk, en, rst,
-    output out
+    input clk, r_en, w_en, rst,
+    output reg [COUNT_SIZE - 1: 0] w_count,
+    output reg [COUNT_SIZE - 1: 0] r_count,
+    output reg out
     );
     
-    reg [COUNT_SIZE - 1: 0] count; 
+    always @(posedge clk, negedge rst) begin 
+        if (!rst) begin 
+            w_count = 'b0;
+            r_count = 'b0;
+        end 
     
-    always @(negedge rst) begin 
-        if (!rst) 
-            count = 'b0;
-    end 
-    
-    always @(posedge clk) begin 
-        if (en) begin 
-            if (count < COUNT_SIZE - 1)
-                count <= count + 1;
-            else 
-                count <= 'b0;
+        else if (w_en) begin 
+            if (w_count < COUNT_SIZE - 1)
+                w_count <= w_count + 1;
+            else begin 
+                w_count <= 'b0;
+                out <= 1;
+            end    
+        end
+        
+        else if (r_en) begin 
+            if (r_count < COUNT_SIZE - 1)
+                r_count <= r_count + 1;
+            else  
+                r_count <= 'b0;    
         end
         
         else 
-            count <= count;
+            w_count <= w_count;
+            r_count <= r_count;
     end 
     
-    assign out = (count == (COUNT_SIZE - 1))? 1 : 0;
+    
 endmodule
