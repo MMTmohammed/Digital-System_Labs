@@ -21,55 +21,60 @@
 
 
 module fifo_buffer #(
-    parameter FIFO_DEPTH = 3,
-              FIFO_WIDTH = 3
+    parameter DATA_SIZE = 3,
+              ADDR_SIZE = 3
     )(
     input clk, rst, w_en, r_en,
-    input [FIFO_WIDTH - 1: 0] data_in,
-    output [FIFO_WIDTH - 1: 0] data_out,
-    output empty, full
+    input [DATA_SIZE - 1: 0] data_in,
+    output full, empty,
+    output [DATA_SIZE - 1: 0] data_out    
     );
     
-    reg [FIFO_DEPTH - 1: 0] wp, rp;
-    bit count_en;
-    wire indicator;
+    localparam PTR_SIZE = ADDR_SIZE; 
     
-    memory_register #(
-        .ADDR_SIZE(FIFO_DEPTH - 1),
-        .DATA_SIZE(FIFO_WIDTH)
-    ) MR (
-        .clk(clk),
-        .rst(rst),
-        .w_en(w_en),
-        .r_en(r_en),
-        .addr_r(rp),
-        .addr_w(wp),
-        .data_in(data_in),
-        .data_out(data_out)
+    reg [PTR_SIZE - 1: 0] w_ptr, r_ptr;
+    reg _w_en, _r_en;
+    reg [DATA_SIZE - 1: 0] w_addr, r_addr;
+    reg _full, _empty;
+    
+    write_pointer_handler #(.ADDR_SIZE(ADDR_SIZE)) WH (
+    .clk(clk),
+    .rst(rst),
+    .w_en(w_en),
+    .r_ptr(r_ptr),
+    .full(_full),
+    .w_addr(w_addr),
+    .w_ptr(w_ptr)
     );
     
-    comparator #(.POINTERS_SIZE(FIFO_DEPTH)) C (
-        .clk(clk),
-        .rst(rst),
-        .wp(wp),
-        .rp(rp),
-        .indicator(indicator),
-        .full(full),
-        .empty(empty)
-    );     
+    assign full = _full;
     
     
-    element_counter #(.COUNT_SIZE(FIFO_DEPTH)) EC (
-        .clk(clk),
-        .w_en(),
-        .r_en(),
-        .w_count(wp),
-        .r_count(rp),
-        .rst(rst),
-        .out(indicator)
+    read_pointer_handler #(.ADDR_SIZE(ADDR_SIZE)) RH (
+    .clk(clk),
+    .rst(rst),
+    .r_en(r_en),
+    .w_ptr(w_ptr),
+    .empty(_empty),
+    .r_addr(r_addr),
+    .r_ptr(r_ptr)
     );
     
-    always @(posedge clk) begin 
-        if(we) 
-    end 
+    assign empty = _empty;
+    
+    
+    
+    assign _w_en = w_en && !full;
+    assign _w_en = w_en && empty;
+    
+    memory_register #(.ADDR_SIZE(ADDR_SIZE),.DATA_SIZE(DATA_SIZE)) MR(
+    .clk(clk),
+    .rst(rst),
+    .w_en(_w_en),
+    .r_en(_r_en),
+    .addr_w(w_addr),
+    .addr_r(r_addr),
+    .data_in(data_in),
+    .data_out(data_out)
+    );
 endmodule
