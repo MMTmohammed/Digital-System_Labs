@@ -30,51 +30,61 @@ module fifo_buffer #(
     output [DATA_SIZE - 1: 0] data_out    
     );
     
-    localparam PTR_SIZE = ADDR_SIZE; 
+    // Modified: extra pointer bit
+    localparam PTR_SIZE = ADDR_SIZE + 1; 
     
-    reg [PTR_SIZE - 1: 0] w_ptr, r_ptr;
-    reg _w_en, _r_en;
-    reg [DATA_SIZE - 1: 0] w_addr, r_addr;
-    reg _full, _empty;
+    // Modified: wire instead of reg
+    wire [PTR_SIZE - 1: 0] w_ptr, r_ptr;
+    wire _w_en, _r_en;
+    wire [ADDR_SIZE - 1: 0] w_addr, r_addr;
+    wire _full, _empty;
     
-    write_pointer_handler #(.ADDR_SIZE(ADDR_SIZE)) WH (
-    .clk(clk),
-    .rst(rst),
-    .w_en(w_en),
-    .r_ptr(r_ptr),
-    .full(_full),
-    .w_addr(w_addr),
-    .w_ptr(w_ptr)
+    write_pointer_handler #(
+        .ADDR_SIZE(ADDR_SIZE),
+        .PTR_SIZE(PTR_SIZE)
+    ) WH (
+        .clk(clk),
+        .rst(rst),
+        .w_en(w_en),
+        .r_ptr(r_ptr),
+        .full(_full),
+        .w_addr(w_addr),
+        .w_ptr(w_ptr)
     );
     
     assign full = _full;
     
-    
-    read_pointer_handler #(.ADDR_SIZE(ADDR_SIZE)) RH (
-    .clk(clk),
-    .rst(rst),
-    .r_en(r_en),
-    .w_ptr(w_ptr),
-    .empty(_empty),
-    .r_addr(r_addr),
-    .r_ptr(r_ptr)
+    read_pointer_handler #(
+        .ADDR_SIZE(ADDR_SIZE),
+        .PTR_SIZE(PTR_SIZE)
+    ) RH (
+        .clk(clk),
+        .rst(rst),
+        .r_en(r_en),
+        .w_ptr(w_ptr),
+        .empty(_empty),
+        .r_addr(r_addr),
+        .r_ptr(r_ptr)
     );
     
     assign empty = _empty;
     
-    
-    
     assign _w_en = w_en && !full;
-    assign _w_en = w_en && empty;
+
+    // Modified: read only when FIFO is NOT empty
+    assign _r_en = r_en && !empty;
     
-    memory_register #(.ADDR_SIZE(ADDR_SIZE),.DATA_SIZE(DATA_SIZE)) MR(
-    .clk(clk),
-    .rst(rst),
-    .w_en(_w_en),
-    .r_en(_r_en),
-    .addr_w(w_addr),
-    .addr_r(r_addr),
-    .data_in(data_in),
-    .data_out(data_out)
+    memory_register #(
+        .ADDR_SIZE(ADDR_SIZE),
+        .DATA_SIZE(DATA_SIZE)
+    ) MR(
+        .clk(clk),
+        .w_en(_w_en),
+        .r_en(_r_en),
+        .addr_w(w_addr),
+        .addr_r(r_addr),
+        .data_in(data_in),
+        .data_out(data_out)
     );
+
 endmodule

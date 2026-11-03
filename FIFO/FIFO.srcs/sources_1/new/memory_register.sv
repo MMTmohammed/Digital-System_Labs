@@ -24,24 +24,22 @@ module memory_register #(
     parameter ADDR_SIZE = 3,
               DATA_SIZE = 3
     )(
-    input clk, rst, w_en, r_en, 
+    input clk, w_en, r_en, 
     input [ADDR_SIZE - 1: 0] addr_w, addr_r,
     input [DATA_SIZE - 1: 0] data_in,
-    output reg [DATA_SIZE -1: 0] data_out
+    output [DATA_SIZE -1: 0] data_out
     );
     
-    reg [DATA_SIZE - 1: 0] mem [ADDR_SIZE - 1: 0];
+    localparam DEPTH = 1 << ADDR_SIZE;
     
-    always @(posedge clk, negedge rst) begin 
-        if (!rst) data_out <= 'b0;
-         
-        else if(w_en)
+    reg [DATA_SIZE - 1: 0] mem [0: DEPTH - 1];
+    
+    always @(posedge clk) begin 
+        if(w_en)
             mem[addr_w] <= data_in;
-            
-        else if(r_en)
-            data_out <= mem[addr_r];
+    end  
+    
+    assign data_out = r_en? mem[addr_r] : {DATA_SIZE{1'b0}};
         
-        else 
-            data_out <= 'b0;
-    end     
+             
 endmodule
