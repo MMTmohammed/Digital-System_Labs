@@ -20,23 +20,28 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 module piso #(
-    parameter SHIFT_SIZE = 4
+    parameter SHIFT_SIZE = 10
     )(
     input rst, clk, load, dir,
-    input [3: 0] in,
-    output reg [3: 0] out
+    input serial_in,
+    input [SHIFT_SIZE - 1: 0] in,
+    
+    output reg [SHIFT_SIZE - 1: 0] out,
+    output serial_out
     );
     
     localparam SHIFT_SIZE_VECTOR = SHIFT_SIZE - 1;        
-    always @(posedge clk, negedge rst) begin
+    assign serial_out = dir? out[0] : out[SHIFT_SIZE_VECTOR];
+    
+    always @(posedge clk, posedge rst) begin
         if (rst) 
-            out <= '0; 
+            out <= 'b0; 
         else if(load)
             out <= in;
         else begin 
             case(dir) // dir? right : left
-                0: out <= {out[SHIFT_SIZE_VECTOR - 1: 0], out[SHIFT_SIZE_VECTOR]};
-                1: out <= {out[0], out[SHIFT_SIZE_VECTOR: 1]};
+                0: out <= {out[SHIFT_SIZE_VECTOR - 1: 0], serial_in};
+                1: out <= {serial_in, out[SHIFT_SIZE_VECTOR: 1]};
             endcase
         end 
     end 
