@@ -1,0 +1,28 @@
+{
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0.19  2019-03-26 bk=1.5019 VDI=41 GEI=35 GUI=JA:9.0 TLS
+#  -string -flagsOSRD
+preplace port clk_in1_0 -pg 1 -lvl 0 -x -40 -y 30 -defaultsOSRD
+preplace port rst_0 -pg 1 -lvl 0 -x -40 -y 90 -defaultsOSRD
+preplace port load_0 -pg 1 -lvl 0 -x -40 -y 120 -defaultsOSRD
+preplace port dir_0 -pg 1 -lvl 0 -x -40 -y 150 -defaultsOSRD
+preplace port serial_in_0 -pg 1 -lvl 0 -x -40 -y 180 -defaultsOSRD
+preplace port serial_out_0 -pg 1 -lvl 3 -x 750 -y 170 -defaultsOSRD
+preplace portBus in_0 -pg 1 -lvl 0 -x -40 -y 210 -defaultsOSRD
+preplace portBus out_0 -pg 1 -lvl 3 -x 750 -y 140 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 360 -y 20 -defaultsOSRD
+preplace inst piso_0 -pg 1 -lvl 2 -x 610 -y 160 -defaultsOSRD
+preplace netloc clk_in1_0_1 1 0 1 -20 20n
+preplace netloc clk_wiz_0_clk_out1 1 1 1 470 10n
+preplace netloc rst_0_1 1 0 2 NJ 90 460J
+preplace netloc load_0_1 1 0 2 NJ 120 460J
+preplace netloc dir_0_1 1 0 2 NJ 150 450J
+preplace netloc serial_in_0_1 1 0 2 NJ 180 460J
+preplace netloc in_0_1 1 0 2 NJ 210 NJ
+preplace netloc piso_0_out 1 2 1 730J 140n
+preplace netloc piso_0_serial_out 1 2 1 NJ 170
+levelinfo -pg 1 -40 360 610 750
+pagesize -pg 1 -db -bbox -sgen -160 -90 880 310
+"
+}
+
