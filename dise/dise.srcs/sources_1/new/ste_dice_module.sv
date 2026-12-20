@@ -52,18 +52,49 @@ module ste_dice_module #(
   // -------------------------------------------------------------------------
   // Definition 
   // -------------------------------------------------------------------------
-  
-  
+  // 17-bit seed, never zero
+  localparam logic [16:0] SEED = {1'b1, ~INITIAL_VALUE, INITIAL_VALUE};
+
+  logic [16:0] lfsr_ff;   // free running LFSR, x^17 + x^14 + 1, period 131071
+  logic [2:0]  mod6_ff;   // free running modulo-6 counter (0..5)
+  logic [12:0] down_ff;   // roll duration counter
+  logic        busy_ff;   // roll in progress
+
   // -------------------------------------------------------------------------
   // Implementation
   // -------------------------------------------------------------------------
-  // TODO (students): replace the placeholder below by your dice implementation
-  //   1. a new roll starts with trig_pls
-  //   2. dice_dout_o: values 1..6, all equally likely
-  //   3. dice_done_o: low while rolling, high when dice_dout_o is valid
+  always_ff @(posedge clk or negedge reset_ni) begin
+    if (!reset_ni) begin
+      lfsr_ff <= SEED;
+      mod6_ff <= 3'd0;
+    end else begin
+      lfsr_ff <= {lfsr_ff[15:0], lfsr_ff[16] ^ lfsr_ff[13]};
+      mod6_ff <= (mod6_ff == 3'd5) ? 3'd0 : mod6_ff + 3'd1;
+    end
+  end
 
-  assign dice_done_o = trig_pls;
-  assign dice_dout_o = {trig_pls, ~trig_pls, trig_pls};  
+  // trig_pls: load 256 + 12 LFSR bits, count down, then take the mod-6 value.
+  // A trigger during a running roll is ignored.
+  always_ff @(posedge clk or negedge reset_ni) begin
+    if (!reset_ni) begin
+      down_ff     <= '0;
+      busy_ff     <= 1'b0;
+      dice_done_o <= 1'b0;
+      dice_dout_o <= 3'd1;
+    end else if (!busy_ff) begin
+      if (trig_pls) begin
+        down_ff     <= 13'd256 + {1'b0, lfsr_ff[11:0]};
+        busy_ff     <= 1'b1;
+        dice_done_o <= 1'b0;
+      end
+    end else if (down_ff != '0) begin
+      down_ff <= down_ff - 13'd1;
+    end else begin
+      busy_ff     <= 1'b0;
+      dice_done_o <= 1'b1;
+      dice_dout_o <= mod6_ff + 3'd1;
+    end
+  end
 
 endmodule
 `default_nettype wire  
